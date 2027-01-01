@@ -12,12 +12,13 @@ a{color:#D4AF37;text-decoration:none}
 .top{padding:44px 20px 20px;text-align:center}
 .top h1{font-size:46px;letter-spacing:.08em;color:#D4AF37;font-weight:900;text-transform:uppercase;line-height:1}
 .top p{font-size:11px;letter-spacing:.32em;color:#888;margin-top:10px;line-height:1.7;font-weight:600;text-transform:uppercase}
-.card{max-width:440px;margin:20px auto;background:#0A0A0A;border:1px solid #222;padding:32px 28px}
-.card h2{font-size:34px;font-weight:800;text-transform:uppercase}
+.card{max-width:440px;margin:20px auto;background:#111111;border:1px solid #222;padding:32px 28px}
+.card h2{font-size:34px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
 .sub{color:#888;margin:12px 0 26px;font-size:14px}
 label{font-size:11px;letter-spacing:.18em;color:#888;display:block;margin:18px 0 8px;font-weight:600;text-transform:uppercase}
-input,select,textarea{width:100%;padding:14px;background:#fff;color:#000;border:none;outline:none;font-size:15px;margin-bottom:12px}
+input,select,textarea{width:100%;padding:14px;background:#fff;color:#000;border:none;outline:none;font-size:15px;margin-bottom:6px}
 input[type=password],select,textarea{background:#0A0A0A;color:#fff;border:1px solid #333}
+.hint{font-size:12px;color:#888;line-height:1.5;margin:2px 0 12px}
 .btn{width:100%;padding:16px;border:none;font-weight:800;letter-spacing:.12em;cursor:pointer;font-size:14px;margin-top:16px;text-transform:uppercase}
 .btn-gold{background:#D4AF37;color:#000}.btn-dark{background:#1A1A1A;color:#fff;border:1px solid #2A2A2A}
 #msg{text-align:center;color:#D4AF37;margin-top:14px;min-height:20px;font-size:13px;font-weight:600}
@@ -32,31 +33,55 @@ footer{text-align:center;color:#777;padding:20px;font-size:12px;line-height:1.8}
 .main{flex:1;padding:22px 28px;min-width:0}
 .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .page{display:none}.page.active{display:block}
-.page h2{font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
-.page .desc{color:#888;font-size:13px;margin-top:6px}
+.page h2{font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1.2}
+.page .desc{color:#888;font-size:13px;margin-top:6px;line-height:1.6}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.box{background:#0A0A0A;border:1px solid #222;padding:20px}
+.box{background:#111111;border:1px solid #222;padding:20px}
 .box small{color:#888;letter-spacing:.12em;font-size:11px;font-weight:600;text-transform:uppercase}
 .box b{font-size:22px;display:block;margin-top:8px;font-weight:800}
 .gold{color:#D4AF37}.wide{grid-column:1/-1}
 p{color:#CFCFCF;line-height:1.6;font-size:14px}
-.price{border:1px solid #D4AF37;padding:22px;text-align:center}
-.chart{height:340px;background:#0A0A0A;border:1px solid #222;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.pill{display:inline-block;padding:6px 12px;border:1px solid #4A3A00;color:#D4AF37;font-size:11px;font-weight:700;letter-spacing:.12em;border-radius:20px;margin-top:12px;text-transform:uppercase;background:#1A1500}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.opt div{padding:12px;border:1px solid #333;text-align:center;cursor:pointer;font-size:12.5px;font-weight:600;color:#999}
+.opt div.on{border-color:#D4AF37;color:#D4AF37;background:#2A2200;font-weight:800}
+.warn{background:#1A0A0A;border:1px solid #552222;padding:14px;font-size:12.5px;color:#FFAAAA;line-height:1.6;margin-top:16px}
+.chart{height:340px;background:#111111;border:1px solid #222;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
 table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
 th,td{padding:12px;border-bottom:1px solid #222;text-align:left}
 th{color:#888;letter-spacing:.1em;font-size:11px;text-transform:uppercase}
 code{background:#1A1A1A;padding:4px 8px;color:#D4AF37;word-break:break-all;font-size:13px}
-.pill{display:inline-block;padding:6px 12px;border:1px solid #D4AF37;color:#D4AF37;font-size:11px;font-weight:700;letter-spacing:.12em;border-radius:20px;margin-top:12px;text-transform:uppercase}
-.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opt div{padding:12px;border:1px solid #333;text-align:center;cursor:pointer;font-size:13px;font-weight:600}
-.opt div.on{border-color:#D4AF37;color:#D4AF37;background:#1A1500;font-weight:800}
-.warn{background:#1A0A0A;border:1px solid #552222;padding:14px;font-size:13px;color:#FFAAAA;line-height:1.6;margin-top:14px}
 .menuBtn{display:none}
-.center-card{background:#0A0A0A;border:1px solid #222;padding:28px;text-align:center;margin-top:16px}
-.center-card h3{color:#D4AF37;font-size:16px;font-weight:800;text-transform:uppercase}
+.center-card{background:#111111;border:1px solid #222;padding:28px;text-align:center;margin-top:16px}
+.center-card h3{color:#D4AF37;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
 .center-card p{color:#999;font-size:13px;margin-top:10px}
 .disabled-btn{display:inline-block;background:#D4AF37;color:#000;font-weight:800;font-size:12px;letter-spacing:.08em;padding:11px 18px;margin-top:16px}
-@media(max-width:760px){.layout{flex-direction:column}.sidebar{width:100%;display:none}.sidebar.open{display:block}.menuBtn{display:inline-block;background:#1A1A1A;color:#fff;border:1px solid #333;padding:10px 14px;font-weight:700}.grid,.opt{grid-template-columns:1fr}.top h1{font-size:38px}.card{margin:16px;padding:26px 20px}.main{padding:16px}}
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+.steps div{background:#111111;border:1px solid #222;padding:12px;font-size:12px;color:#888;line-height:1.5}
+.mt5-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.mt5-btns button{padding:12px 18px;font-weight:800;font-size:12px;letter-spacing:.06em;cursor:pointer;border-radius:4px;border:1px solid #333}
+.b-gold{background:#D4AF37;color:#000;border-color:#D4AF37!important}
+.b-dark{background:#0A0A0A;color:#fff}
+.b-dis{background:#0A0A0A;color:#666;opacity:.7}
+/* PREMIUM - SAME STRUCTURE */
+.prem-head h1{font-size:28px;color:#D4AF37;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+.prem-head p{color:#888;font-size:12px;margin-top:6px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;line-height:1.6}
+.early-banner{background:#2A2200;border:1px solid #4A3A00;color:#D4AF37;padding:12px 14px;font-size:12px;font-weight:700;margin:16px 0;border-radius:6px}
+.prem-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+.prem-card{background:#111111;border:1px solid #222;padding:20px;display:flex;flex-direction:column}
+.prem-card.pop{border-color:#D4AF37;box-shadow:0 0 0 1px #D4AF37}
+.prem-card h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.prem-card .pr{font-size:28px;font-weight:900;color:#D4AF37;margin:10px 0 4px}
+.prem-card .pr span{font-size:11px;color:#888;font-weight:600}
+.prem-card .note{font-size:12px;color:#999;line-height:1.5;margin-bottom:12px}
+.prem-card ul{list-style:none}
+.prem-card li{font-size:12.5px;color:#BFBFBF;line-height:1.6;padding:3px 0 3px 18px;position:relative}
+.prem-card li:before{content:"✓";position:absolute;left:0;color:#D4AF37;font-weight:800}
+.prem-btn{padding:13px;border:1px solid #333;background:#0A0A0A;color:#fff;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;width:100%;margin-top:18px}
+.prem-btn.gold-btn{background:#D4AF37;color:#000;border-color:#D4AF37}
+.prem-btn.outline{border-color:#D4AF37;color:#fff;background:transparent}
+.tag-small{display:inline-block;background:#2A2200;color:#D4AF37;font-size:9px;font-weight:800;letter-spacing:.14em;padding:4px 8px;border-radius:3px;margin-bottom:8px;text-transform:uppercase}
+@media(max-width:760px){.layout{flex-direction:column}.sidebar{width:100%;display:none}.sidebar.open{display:block}.menuBtn{display:inline-block;background:#1A1A1A;color:#fff;border:1px solid #333;padding:10px 14px;font-weight:700}.grid,.prem-grid,.opt,.steps{grid-template-columns:1fr}.top h1{font-size:38px}.card{margin:16px;padding:26px 20px}.main{padding:16px}.mt5-btns button{width:100%}}
 </style>
 </head>
 <body>
@@ -64,8 +89,8 @@ code{background:#1A1A1A;padding:4px 8px;color:#D4AF37;word-break:break-all;font-
 <div id="loginPage">
 <div class="top"><h1>TOBIFORGED</h1><p>THE MOST PROFITABLE<br>CLASSIFIED TRADING BOT</p></div>
 <div class="card"><h2>WELCOME BACK</h2><p class="sub">Login To Your Dashboard</p>
-<label>EMAIL</label><input id="email" type="email" placeholder="you@email.com">
-<label>PASSWORD</label><input id="pass" type="password" placeholder="••••••••">
+<label>EMAIL</label><input id="email" type="email" placeholder="you@email.com"><div class="hint">Use the email you signed up with.</div>
+<label>PASSWORD</label><input id="pass" type="password" placeholder="••••••••"><div class="hint">Enter your password to continue.</div>
 <button class="btn btn-gold" onclick="doLogin()">LOGIN</button>
 <button class="btn btn-dark" onclick="doSignup()">CREATE ACCOUNT</button>
 <div id="msg"></div></div>
@@ -91,46 +116,31 @@ code{background:#1A1A1A;padding:4px 8px;color:#D4AF37;word-break:break-all;font-
 <div class="slink" onclick="doLogout()">→ Logout</div></div>
 
 <div class="main">
-<div class="topbar"><button class="menuBtn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ MENU</button><div><span id="userEmail" style="color:#888;font-size:12px"></span> &nbsp; <span style="cursor:pointer" onclick="showPage('pNotif',null)">🔔</span></div></div>
+<div class="topbar"><button class="menuBtn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ MENU</button><div><span id="userEmail" style="color:#888;font-size:12px"></span> &nbsp; <span style="cursor:pointer" onclick="showPage('pNotif',null)">🔔<sup style="color:#D4AF37">1</sup></span></div></div>
 
-<div id="pDash" class="page active"><h2>Dashboard</h2><p class="desc">Welcome back, <span class="gold" id="userName">Trader</span> • Paper Trading • XAUUSD + US100</p><div class="grid"><div class="box"><small>Balance (Paper)</small><b class="gold">$10,000.00</b></div><div class="box"><small>Today P&L</small><b style="color:#2ecc71">+$0.00</b></div><div class="box"><small>Open Positions</small><b>0</b></div><div class="box"><small>Win Rate</small><b>0%</b></div><div class="box wide"><small>XAUUSD - Weekly Levels</small><b style="font-size:18px">Resistance: 2,650 | Support: 2,580</b></div><div class="box wide"><small>US100 - Weekly Levels</small><b style="font-size:18px">Resistance: 21,500 | Support: 20,800</b></div></div></div>
+<!-- DASHBOARD - MT5 STRUCTURE -->
+<div id="pDash" class="page active"><h2>Dashboard</h2><p class="desc">Welcome back, <span class="gold" id="userName">Trader</span> • Paper Trading • XAUUSD + US100 • Your overview for today.</p><span class="pill">Paper Trading</span><div class="steps"><div>Step 1: Check Weekly Levels</div><div>Step 2: Check Live Charts</div><div>Step 3: Copy signal to MT5</div></div><div class="grid"><div class="box"><small>Balance (Paper)</small><b class="gold">$10,000.00</b><p style="font-size:12px;color:#888;margin-top:8px">Your demo balance for testing.</p></div><div class="box"><small>Today P&L</small><b style="color:#2ecc71">+$0.00</b><p style="font-size:12px;color:#888;margin-top:8px">Profit / Loss for today.</p></div><div class="box"><small>Open Positions</small><b>0</b><p style="font-size:12px;color:#888;margin-top:8px">No open positions yet.</p></div><div class="box"><small>Win Rate</small><b>0%</b><p style="font-size:12px;color:#888;margin-top:8px">Based on closed trades.</p></div><div class="box wide"><small>XAUUSD - Weekly Levels</small><b style="font-size:18px">Resistance: 2,650 | Support: 2,580</b><p style="font-size:12px;color:#888;margin-top:8px">Key levels for Gold this week.</p></div><div class="box wide"><small>US100 - Weekly Levels</small><b style="font-size:18px">Resistance: 21,500 | Support: 20,800</b><p style="font-size:12px;color:#888;margin-top:8px">Key levels for NASDAQ this week.</p></div></div></div>
 
-<div id="pChart" class="page"><h2>Live Charts</h2><p class="desc">XAUUSD / US100 - Live view</p><div class="chart"><div><b class="gold" style="font-size:20px">XAUUSD - Live Chart</b><p style="margin-top:10px;color:#888">Live TradingView chart embed goes here.</p></div></div></div>
+<!-- LIVE CHARTS - MT5 STRUCTURE -->
+<div id="pChart" class="page"><h2>Live Charts</h2><p class="desc">XAUUSD / US100 - Live view. Check price before you copy signal to MT5.</p><span class="pill">Live</span><div class="chart" style="margin-top:14px"><div><b class="gold" style="font-size:20px">XAUUSD - Live Chart</b><p style="margin-top:10px;color:#888">Live TradingView chart embed goes here.</p></div></div><div class="box" style="margin-top:14px"><small>How To Use</small><p style="margin-top:8px">Check Weekly Levels, confirm on chart, then copy Entry / SL / TP to MT5.</p></div></div>
 
-<div id="pOpen" class="page"><h2>Open Positions</h2><p class="desc">Your live + paper open trades.</p><div class="box" style="margin-top:14px"><table><tr><th>Pair</th><th>Side</th><th>Lot</th><th>P&L</th></tr><tr><td colspan="4" style="color:#888;text-align:center">No open positions yet.</td></tr></table></div></div>
+<!-- OPEN POSITIONS - MT5 STRUCTURE -->
+<div id="pOpen" class="page"><h2>Open Positions</h2><p class="desc">Your live + paper open trades. Close from here or from MT5.</p><span class="pill">0 Open</span><div class="box" style="margin-top:14px"><table><tr><th>Pair</th><th>Side</th><th>Lot</th><th>P&L</th></tr><tr><td colspan="4" style="color:#888;text-align:center">No open positions yet.</td></tr></table><p style="font-size:12px;color:#888;margin-top:10px">When you open a trade, it will show here.</p></div></div>
 
-<div id="pLevels" class="page"><h2>Weekly Levels</h2><p class="desc">Key weekly levels for XAUUSD + US100</p><div class="grid"><div class="box"><small>XAUUSD</small><b>Res: 2,650<br>Sup: 2,580</b></div><div class="box"><small>US100</small><b>Res: 21,500<br>Sup: 20,800</b></div></div></div>
+<!-- WEEKLY LEVELS - MT5 STRUCTURE -->
+<div id="pLevels" class="page"><h2>Weekly Levels</h2><p class="desc">Key weekly levels for XAUUSD + US100. Updated by Admin every week.</p><span class="pill">This Week</span><div class="grid"><div class="box"><small>XAUUSD - Gold</small><b>Resistance: 2,650<br>Support: 2,580</b><p style="font-size:12px;color:#888;margin-top:8px">Trade between levels. Break = new trend.</p></div><div class="box"><small>US100 - NASDAQ</small><b>Resistance: 21,500<br>Support: 20,800</b><p style="font-size:12px;color:#888;margin-top:8px">Trade between levels. Break = new trend.</p></div></div></div>
 
-<div id="pSettings" class="page"><h2>Settings</h2><p class="desc">Your account settings.</p><div class="box" style="margin-top:14px"><label>Email</label><input id="setEmail"><label>New Password</label><input type="password" placeholder="New password"><button class="btn btn-gold">SAVE</button></div></div>
+<!-- SETTINGS - MT5 STRUCTURE -->
+<div id="pSettings" class="page"><h2>Settings</h2><p class="desc">Your account settings. Update your email and password here.</p><div class="box" style="margin-top:14px"><label>Email</label><input id="setEmail" placeholder="you@email.com"><div class="hint">This is your login email.</div><label>New Password</label><input type="password" placeholder="New password"><div class="hint">Use a strong password. Never share it.</div><button class="btn btn-gold">SAVE</button></div></div>
 
-<div id="pPremiumSet" class="page"><h2>Premium Settings</h2><p class="desc">Control your premium features.</p><div class="box" style="margin-top:14px"><label>Plan</label><select><option>Free</option><option>Monthly - $25</option><option>Yearly - $300</option></select><label>Auto-Renew</label><select><option>ON</option><option>OFF</option></select><button class="btn btn-gold">SAVE PREMIUM SETTINGS</button></div></div>
+<!-- PREMIUM SETTINGS - MT5 STRUCTURE -->
+<div id="pPremiumSet" class="page"><h2>Premium Settings</h2><p class="desc">Control your premium features. Choose your plan and auto-renew.</p><div class="box" style="margin-top:14px"><label>Plan</label><select><option>Free - $0</option><option>Early Bird - $25 / month</option><option>Monthly - $30 / month</option><option>Yearly - $300 / year</option></select><div class="hint">ALL PAYMENTS IN USD ONLY.</div><label>Auto-Renew</label><select><option>ON</option><option>OFF</option></select><div class="hint">Turn OFF if you don't want auto renewal.</div><button class="btn btn-gold">SAVE PREMIUM SETTINGS</button></div></div>
 
-<div id="pBacktest" class="page"><h2>Backtest</h2><p class="desc">Test strategy on past data.</p><div class="box" style="margin-top:14px"><label>Pair</label><select><option>XAUUSD</option><option>US100</option></select><label>Period</label><select><option>Last 30 Days</option><option>Last 90 Days</option><option>Last 1 Year</option></select><button class="btn btn-gold">RUN BACKTEST</button></div></div>
+<!-- BACKTEST - MT5 STRUCTURE -->
+<div id="pBacktest" class="page"><h2>Backtest</h2><p class="desc">Test strategy on past data. See how it would have performed.</p><div class="box" style="margin-top:14px"><label>Pair</label><select><option>XAUUSD</option><option>US100</option></select><div class="hint">Choose pair to test.</div><label>Period</label><select><option>Last 30 Days</option><option>Last 90 Days</option><option>Last 1 Year</option></select><div class="hint">Choose period to test.</div><button class="btn btn-gold">RUN BACKTEST</button><p style="font-size:12px;color:#888;margin-top:12px">Result: Win Rate - / Total Trades - / Net P&L - (demo)</p></div></div>
 
-<div id="pJournal" class="page"><h2>Journal</h2><p class="desc">Write your trades, learn from them.</p><div class="box" style="margin-top:14px"><label>Pair</label><input placeholder="XAUUSD"><label>Note</label><textarea rows="4" placeholder="Why did you take this trade?"></textarea><button class="btn btn-gold">SAVE ENTRY</button></div></div>
+<!-- JOURNAL - MT5 STRUCTURE -->
+<div id="pJournal" class="page"><h2>Journal</h2><p class="desc">Write your trades, learn from them. Review every week.</p><div class="box" style="margin-top:14px"><label>Pair</label><input placeholder="e.g. XAUUSD"><div class="hint">Which pair did you trade?</div><label>Note</label><textarea rows="4" placeholder="Why did you take this trade?"></textarea><div class="hint">Write entry, SL, TP and why you took it.</div><button class="btn btn-gold">SAVE ENTRY</button></div></div>
 
-<div id="pMT5" class="page"><h2>Connect Your MT5 Broker - TobiForged</h2><p class="desc">Phase 1: Manual Copy - the bot shows the live signal, you copy Entry, Stop Loss, Take Profit and Lot into MT5 in 5 seconds. Auto MT5 comes later.</p><span class="pill">Not Connected</span><div class="box" style="margin-top:14px"><p>Need a broker? <a href="#" onclick="showPage('pBrokers',null);return false">View Recommended Broker</a></p></div><div class="box" style="margin-top:14px"><small>Account Kind</small><div class="opt" style="margin-top:10px"><div class="on">Prop Firm Account</div><div>Personal / Self-Funded Account</div></div><p style="font-size:12px;color:#888;margin-top:8px">Prop = FTMO / FundedNext etc. Personal = Your own money.</p><label>Broker</label><select><option>Exness</option><option>FTMO</option><option>FundedNext</option><option>Other</option></select><label>MT5 Login Number</label><input placeholder="e.g. 12345678"><label>MT5 Server</label><input placeholder="e.g. Exness-MT5Real"><label>Investor Password</label><input type="password" placeholder="Investor password"><small>Mode</small><div class="opt" style="margin-top:10px"><div class="on">Demo Mode</div><div>Live Mode</div></div><div class="warn">SECURITY: Never share your Master Password. Use Investor Password ONLY. TobiForged cannot withdraw funds with Investor Password.</div><button class="btn btn-gold">CONNECT BROKER</button></div></div>
-
-<div id="pHooks" class="page"><h2>TradingView</h2><p class="desc">Connect TradingView alerts to auto-trade.</p><div class="box" style="margin-top:14px"><small>Your Webhook URL</small><p style="margin:10px 0"><code>https://your-site.com/api/webhook?key=YOUR-KEY</code></p><label>Alert Message Format</label><textarea rows="4">{"symbol":"XAUUSD","action":"BUY","lot":0.01,"sl":2580,"tp":2650}</textarea><p style="font-size:12px;color:#888;margin-top:10px">1. Create alert in TradingView 2. Paste webhook URL 3. Paste message above</p></div></div>
-
-<div id="pBrokers" class="page"><h2>Recommended Broker</h2><p class="desc">TobiForged by Tobified - optional broker for lower spread and fast MT5 execution</p><div class="center-card"><h3>Recommended Broker Coming Soon</h3><p>Tobified is testing the best broker for TobiForged (Low Spread Gold + Fast Execution for MT5). Check back soon.</p><div class="disabled-btn">COMING SOON - DISABLED</div><p style="margin-top:14px">TobiForged works with any MT5 broker. This recommended broker is optional. You can connect any MT5 broker you already use.</p></div><p style="font-size:12px;color:#777;margin-top:14px">Connect your own account from Connect MT5.</p></div>
-
-<div id="pPremium" class="page"><h2>Premium</h2><p class="desc">Unlock full signals + bot access.</p><div class="grid"><div class="price"><h3>MONTHLY</h3><b class="gold" style="font-size:28px;display:block;margin:12px 0">$25 / month</b><p>Signals + Levels + Live Chart</p><button class="btn btn-gold">GO PREMIUM</button></div><div class="price"><h3>YEARLY</h3><b class="gold" style="font-size:28px;display:block;margin:12px 0">$300 / year</b><p>All + Bot Access + MT5 Connect</p><button class="btn btn-gold">GO PREMIUM</button></div></div></div>
-
-<div id="pNotif" class="page"><h2>Notifications</h2><p class="desc">Your alerts.</p><div class="box" style="margin-top:14px"><p>New signal: XAUUSD BUY @ 2,600</p><p style="margin-top:10px">Weekly Levels updated</p><p style="margin-top:10px">MT5 not connected yet</p></div></div>
-
-<div id="pAdmin" class="page"><h2>Admin Settings</h2><p class="desc">Only for admin.</p><div class="box" style="margin-top:14px"><label>Admin Code</label><input type="password" placeholder="Admin code"><label>Weekly Levels - XAUUSD Resistance</label><input placeholder="2650"><label>Weekly Levels - XAUUSD Support</label><input placeholder="2580"><button class="btn btn-gold">SAVE ADMIN SETTINGS</button></div></div>
-
-<footer>© TobiForged - The Most Profitable Classified Trading Bot Built by Tobified<br><a href="#">Terms</a> &nbsp; <a href="#">Privacy</a> &nbsp; <a href="#">Refund</a> &nbsp; <a href="#">Risk Disclaimer</a></footer>
-</div></div></div>
-
-<script>
-function showMsg(t){document.getElementById('msg').innerText=t}
-function showPage(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.slink').forEach(t=>t.classList.remove('active'));if(el)el.classList.add('active');document.getElementById('sidebar').classList.remove('open')}
-function enterSite(name){document.getElementById('loginPage').style.display='none';document.getElementById('appPage').style.display='block';document.getElementById('userEmail').innerText=name;document.getElementById('userName').innerText=name.split('@')[0]||'Trader';document.getElementById('setEmail').value=name}
-function doSignup(){var e=document.getElementById('email').value.trim();var p=document.getElementById('pass').value.trim();if(!e||!p){showMsg('Enter email + password');return}localStorage.setItem('tf_user',e);localStorage.setItem('tf_pass',p);showMsg('Account created! Welcome!');setTimeout(function(){enterSite(e)},400)}
-function doLogin(){var e=document.getElementById('email').value.trim();var p=document.getElementById('pass').value.trim();var sE=localStorage.getItem('tf_user');var sP=localStorage.getItem('tf_pass');if((e==='demo@tobiforged.com'&&p==='demo1234')||(e&&e===sE&&p===sP)){showMsg('Welcome back!');setTimeout(function(){enterSite(e)},400)}else{showMsg('Wrong email or password')}}
-function doLogout(){document.getElementById('appPage').style.display='none';document.getElementById('loginPage').style.display='block';showMsg('')}
-</script>
-</body>
-</html>
+<!-- CONNECT MT5 - EXACT AS SCREENSHOT -->
+<div id="pMT5" class="page"><h2>Connect Your MT5 Broker - TobiForged</h2><p class="desc">Phase 1: Manual Copy - the bot shows the live signal, you copy Entry, Stop Loss, Take Profit and Lot into MT5 in 5 seconds. Auto MT5 comes later.</p><span class="pill">Not Connected</span><div style="background:#111111;border:1px solid #222;padding:12px 14px;margin-top:14px;font-size:12.5px;color:#888">Need a broker? <a href="#" onclick="showPage('pBrokers',null);return false" style="font-weight:700">View Recommended Broker</a></div><div class="steps"><div>Step 1: Get MT5 details from Exness</div><div>Step 2: Enter them below</div><div>Step 3: Click CONNECT</div></div><div class="box"><small>Account Kind</small><div class="opt"><div class="on" onclick="this.parentNode.querySelectorAll('div').forEach(d=>d.classList.remove('on'));this.classList.add('on')">Prop Firm Account</div><div onclick="this.parentNode.querySelectorAll('div').forEach(d=>d.classList.remove('on'));this.classList.add('on')">Personal / Self-Funded Account</div></div><p style="font-size:12px;color:#888;margin-top:8px">Prop = FTMO / FundedNext etc. Personal = Your own money, you fund it yourself on any broker.</p><label>Broker</label><select><option>Exness</option><option>FTMO</option
