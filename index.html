@@ -6,7 +6,6 @@
 *{box-sizing:border-box}body{background:#0A0A0A;color:#E5E5E5;font-family:'Inter',sans-serif;margin:0;font-size:14px}
 h1,h2,h3,.cond{font-family:'Oswald',sans-serif!important;letter-spacing:1px;text-transform:uppercase}
 .gold{color:#D4AF37}.muted{color:#9A9A9A;font-size:13px;line-height:1.6}
-/* LOGIN */
 .login-wrap{max-width:420px;margin:80px auto;padding:20px;text-align:center}
 .logo-big{font-family:'Oswald',sans-serif;font-size:38px;font-weight:700;color:#D4AF37;letter-spacing:3px;line-height:1}
 .logo-sub{font-size:10px;letter-spacing:2.5px;color:#9A9A9A;margin-top:8px;text-transform:uppercase}
@@ -15,13 +14,12 @@ h1,h2,h3,.cond{font-family:'Oswald',sans-serif!important;letter-spacing:1px;text
 input,select{width:100%;padding:13px;margin:6px 0 14px;background:#0A0A0A;border:1px solid #2A2A2A;color:#fff;font-size:14px;outline:none}
 label{font-size:11px;letter-spacing:1px;color:#9A9A9A;text-transform:uppercase}
 button{width:100%;padding:14px;background:#D4AF37;color:#000;border:none;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:'Oswald',sans-serif}
-/* APP */
 .app{display:flex;min-height:100vh}.sidebar{width:260px;background:#000;border-right:1px solid #1F1F1F;padding:22px 16px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow:auto}
 .sidebar .logo{font-family:'Oswald',sans-serif;font-size:26px;font-weight:700;color:#D4AF37;letter-spacing:2px}
 .sidebar .sub{font-size:9px;letter-spacing:2px;color:#9A9A9A;text-transform:uppercase;margin:6px 0 18px;line-height:1.6}
 .nav{border-top:1px solid #1F1F1F;padding-top:14px}.nav a{display:flex;gap:12px;padding:11px 12px;color:#B5B5B5;text-decoration:none;font-size:14px;border-radius:6px;cursor:pointer}.nav a:hover{background:#111;color:#fff}.nav a.active{background:#1A1505;color:#D4AF37;border:1px solid #2A2305}
 .main{flex:1;padding:28px 36px;max-width:900px}
-.topbar{display:flex;justify-content:flex-end;margin-bottom:20px}.bell{border:1px solid #2A2A2A;padding:8px 10px;background:#111;cursor:pointer}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.hamburger{font-size:24px;cursor:pointer;display:none}.bell{border:1px solid #2A2A2A;padding:8px 10px;background:#111;cursor:pointer}
 .page{display:none}.page.active{display:block}
 .page h1{font-size:36px;margin:0;color:#fff}.page .desc{color:#9A9A9A;margin:8px 0 20px;padding-bottom:18px;border-bottom:1px solid #1F1F1F}
 .box{background:#121212;border:1px solid #2A2A2A;border-radius:10px;padding:28px;text-align:center;margin-top:20px}
@@ -29,29 +27,17 @@ button{width:100%;padding:14px;background:#D4AF37;color:#000;border:none;font-we
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.card{background:#121212;border:1px solid #222;padding:18px;border-radius:8px}.card .lbl{font-size:11px;letter-spacing:1px;color:#9A9A9A}.card .val{font-family:'Oswald',sans-serif;font-size:28px;color:#fff}.green{color:#22C55E}
 .trade{background:#1A1A1A;padding:12px;border-radius:8px;margin:8px 0;display:flex;justify-content:space-between;border-left:3px solid #D4AF37}
 .footer{margin-top:40px;padding-top:18px;border-top:1px solid #1F1F1F;text-align:center;color:#9A9A9A;font-size:12px}.footer a{color:#9A9A9A;margin:0 8px;text-decoration:none}
-.hidden{display:none!important}
-@media(max-width:768px){.sidebar{display:none}.main{padding:18px}.grid{grid-template-columns:1fr}.mobile-nav{display:flex!important}}
-.mobile-nav{display:none;gap:8px;overflow:auto;padding:10px 0}.mobile-nav span{background:#111;border:1px solid #222;padding:8px 12px;white-space:nowrap;font-size:12px;cursor:pointer}.mobile-nav span.active{color:#D4AF37;border-color:#D4AF37}
+.hidden{display:none!important}.close-btn{display:none;text-align:right;cursor:pointer;font-size:18px;color:#fff}
+@media(max-width:768px){.sidebar{display:none;position:fixed;left:0;top:0;z-index:99;width:280px}.sidebar.open{display:block}.hamburger{display:block}.close-btn{display:block}.main{padding:18px}.grid{grid-template-columns:1fr}}
 </style></head><body>
-<!-- LOGIN -->
-<div id="loginPage">
-<div class="login-wrap"><div class="logo-big">TOBIFORGED</div><div class="logo-sub">The Most Profitable<br>Classified Trading Bot</div>
+<div id="loginPage"><div class="login-wrap"><div class="logo-big">TOBIFORGED</div><div class="logo-sub">The Most Profitable<br>Classified Trading Bot</div>
 <div class="login-card"><h2>WELCOME BACK</h2><p>Login To Your Dashboard</p><label>Email</label><input id="email" placeholder="you@example.com"><label>Password</label><input id="pass" type="password" placeholder="••••••••"><button onclick="login()">LOGIN</button><p id="msg" style="color:#EF4444;font-size:13px"></p></div>
 <p class="muted" style="margin-top:16px">© TobiForged - The Most Profitable Classified Trading Bot Built by Tobified</p></div></div>
-<!-- APP -->
 <div id="appPage" class="app hidden">
-<div class="sidebar"><div class="logo">TOBIFORGED</div><div class="sub">The Most Profitable<br>Classified Trading Bot</div>
-<div class="nav" id="nav">
-<a data-p="dashboard" class="active">Dashboard</a><a data-p="charts">Live Charts</a><a data-p="positions">Open Positions</a><a data-p="weekly">Weekly Levels</a><a data-p="settings">Settings</a><a data-p="premiumset">Premium Settings</a><a data-p="backtest">Backtest</a><a data-p="journal">Journal</a><a data-p="mt5">Connect MT5</a><a data-p="tradingview">TradingView</a><a data-p="broker">Recommended Broker</a><a data-p="premium">Premium</a><a data-p="notif">Notifications</a><a data-p="admin">Admin Settings</a>
-</div></div>
-<div class="main"><div class="topbar"><span class="bell">🔔</span><span onclick="logout()" style="margin-left:10px;cursor:pointer;font-size:12px;color:#9A9A9A">Logout</span></div>
-<div class="mobile-nav" id="mnav"><span data-p="dashboard" class="active">Dashboard</span><span data-p="charts">Live Charts</span><span data-p="positions">Open Positions</span><span data-p="broker">Recommended Broker</span><span data-p="settings">Settings</span></div>
-
-<div id="page-dashboard" class="page active"><h1>DASHBOARD</h1><div class="desc">Welcome back, Tobi - Your TobiForged Bot Overview</div>
-<div class="grid"><div class="card"><div class="lbl">TOTAL BALANCE</div><div class="val">$12,450.00</div><div class="green">+2.4% Today</div></div><div class="card"><div class="lbl">TODAY P&L</div><div class="val green">+$342.50</div><div class="muted">Win Rate 68%</div></div></div>
-<div class="card" style="margin-top:14px"><b>TOBIFORGED BOT - <span class="green">ACTIVE</span></b><p class="muted">Scanning XAUUSD • Signal: BUY - Strong • Pair: XAUUSD / Gold</p><button onclick="addTrade()" style="width:auto;padding:10px 18px">EXECUTE TRADE</button></div>
-<div class="card" style="margin-top:14px"><b>LIVE TRADES</b><div id="trades">Loading...</div></div></div>
-
+<div class="sidebar" id="sidebar"><div class="close-btn" onclick="closeMenu()">X</div><div class="logo">TOBIFORGED</div><div class="sub">The Most Profitable<br>Classified Trading Bot</div>
+<div class="nav" id="nav"><a data-p="dashboard" class="active">Dashboard</a><a data-p="charts">Live Charts</a><a data-p="positions">Open Positions</a><a data-p="weekly">Weekly Levels</a><a data-p="settings">Settings</a><a data-p="premiumset">Premium Settings</a><a data-p="backtest">Backtest</a><a data-p="journal">Journal</a><a data-p="mt5">Connect MT5</a><a data-p="tradingview">TradingView</a><a data-p="broker">Recommended Broker</a><a data-p="premium">Premium</a><a data-p="notif">Notifications</a><a data-p="admin">Admin Settings</a></div></div>
+<div class="main"><div class="topbar"><span class="hamburger" onclick="openMenu()">☰</span><div><span class="bell">🔔</span><span onclick="logout()" style="margin-left:10px;cursor:pointer;font-size:12px;color:#9A9A9A">Logout</span></div></div>
+<div id="page-dashboard" class="page active"><h1>DASHBOARD</h1><div class="desc">Welcome back, Tobi - Your TobiForged Bot Overview</div><div class="grid"><div class="card"><div class="lbl">TOTAL BALANCE</div><div class="val">$12,450.00</div><div class="green">+2.4% Today</div></div><div class="card"><div class="lbl">TODAY P&L</div><div class="val green">+$342.50</div><div class="muted">Win Rate 68%</div></div></div><div class="card" style="margin-top:14px"><b>TOBIFORGED BOT - <span class="green">ACTIVE</span></b><p class="muted">Scanning XAUUSD • Signal: BUY - Strong • Pair: XAUUSD / Gold</p><button onclick="addTrade()" style="width:auto;padding:10px 18px">EXECUTE TRADE</button></div><div class="card" style="margin-top:14px"><b>LIVE TRADES</b><div id="trades">Loading...</div></div></div>
 <div id="page-charts" class="page"><h1>LIVE CHARTS</h1><div class="desc">XAUUSD Live Chart - Gold</div><div class="box"><canvas id="chart" width="700" height="200" style="width:100%"></canvas><p class="muted">XAUUSD $2,650.45 • Trend: Bullish • Timeframe: 1H / 4H / 1D</p></div></div>
 <div id="page-positions" class="page"><h1>OPEN POSITIONS</h1><div class="desc">Your currently open trades</div><div id="trades2">Loading...</div></div>
 <div id="page-weekly" class="page"><h1>WEEKLY LEVELS</h1><div class="desc">Key levels for this week</div><div class="box"><h3>XAUUSD WEEKLY LEVELS</h3><p class="muted">Resistance: 2,680 • 2,710 • Support: 2,620 • 2,590</p></div></div>
@@ -65,15 +51,15 @@ button{width:100%;padding:14px;background:#D4AF37;color:#000;border:none;font-we
 <div id="page-premium" class="page"><h1>PREMIUM</h1><div class="desc">Unlock Premium features</div><div class="box"><h3>GO PREMIUM</h3><p class="muted">Advanced signals, premium settings and priority support.</p><div><span class="btn-gold">UPGRADE TO PREMIUM</span></div></div></div>
 <div id="page-notif" class="page"><h1>NOTIFICATIONS</h1><div class="desc">Your alerts and notifications</div><div class="box"><p class="muted">No new notifications</p></div></div>
 <div id="page-admin" class="page"><h1>ADMIN SETTINGS</h1><div class="desc">Admin only</div><div class="box"><p class="muted">Admin panel</p></div></div>
-
 <div class="footer">© TobiForged - The Most Profitable Classified Trading Bot Built by Tobified<br><br><a>Terms</a><a>Privacy</a><a>Refund</a><a>Risk Disclaimer</a></div>
 </div></div>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyACuHeYpnRJsli-Fz6c_XpIqo04NxkPxgM",authDomain:"tobiforged-3a608.firebaseapp.com",projectId:"tobiforged-3a608",storageBucket:"tobiforged-3a608.firebasestorage.app",messagingSenderId:"614208951940",appId:"1:614208951940:web:941be797069e30319614d1"};
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();
-function showPage(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active',a.dataset.p==p));window.scrollTo(0,0)}
-document.querySelectorAll('#nav a, #mnav span').forEach(e=>e.onclick=()=>showPage(e.dataset.p));
+function openMenu(){document.getElementById('sidebar').classList.add('open')}function closeMenu(){document.getElementById('sidebar').classList.remove('open')}
+function showPage(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active',a.dataset.p==p));closeMenu();window.scrollTo(0,0)}
+document.querySelectorAll('#nav a').forEach(e=>e.onclick=()=>showPage(e.dataset.p));
 function login(){auth.signInWithEmailAndPassword(email.value,pass.value).catch(e=>msg.innerText=e.message)}
 function logout(){auth.signOut()}
 auth.onAuthStateChanged(u=>{if(u){loginPage.classList.add('hidden');appPage.classList.remove('hidden');loadTrades();drawChart()}else{loginPage.classList.remove('hidden');appPage.classList.add('hidden')}});
