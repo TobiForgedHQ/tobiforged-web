@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TobiForged Dashboard</title>
+<style>body{background:#0a0a0a;color:#fff;font-family:Arial;padding:20px;max-width:600px;margin:auto}h1{color:#f5c518}input,select,button{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #333;background:#1a1a1a;color:#fff}button{background:#f5c518;color:#000;font-weight:bold;border:none}.card{background:#1a1a1a;padding:15px;border-radius:10px;margin:10px 0}.green{color:#00ff88}.red{color:#ff4444}.hidden{display:none}</style>
+</head><body>
+<h1>🔥 TobiForged</h1><p>XAUUSD Bot Dashboard</p>
+<div id="loginBox"><h3>Login</h3><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password"><button onclick="login()">Login</button><p id="msg"></p></div>
+<div id="dash" class="hidden">
+<p>Welcome <span id="userEmail"></span> <button onclick="logout()">Logout</button></p>
+<div class="card"><h3>Add Trade</h3><select id="pair"><option>XAUUSD</option><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option></select><select id="type"><option>BUY</option><option>SELL</option></select><input id="entry" placeholder="Entry e.g 2650.5"><input id="sl" placeholder="Stop Loss"><input id="tp" placeholder="Take Profit"><input id="lot" placeholder="Lot e.g 0.10"><button onclick="addTrade()">Save Trade</button></div>
+<div class="card"><h3>Live Trades</h3><div id="trades">Loading...</div></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyACuHeYpnRJsli-Fz6c_XpIqo04NxkPxgM",authDomain:"tobiforged-3a608.firebaseapp.com",projectId:"tobiforged-3a608",storageBucket:"tobiforged-3a608.firebasestorage.app",messagingSenderId:"614208951940",appId:"1:614208951940:web:941be797069e30319614d1"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+function login(){auth.signInWithEmailAndPassword(email.value,pass.value).catch(e=>msg.innerText=e.message)}
+function logout(){auth.signOut()}
+auth.onAuthStateChanged(u=>{if(u){loginBox.classList.add('hidden');dash.classList.remove('hidden');userEmail.innerText=u.email;loadTrades()}else{loginBox.classList.remove('hidden');dash.classList.add('hidden')}});
+async function addTrade(){await db.collection('trades').add({pair:pair.value,type:type.value,entry:entry.value,sl:sl.value,tp:tp.value,lot:lot.value,createdAt:new Date(),user:auth.currentUser.email});alert('Trade saved!');loadTrades()}
+async function loadTrades(){const s=await db.collection('trades').order
