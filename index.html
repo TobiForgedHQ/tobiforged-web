@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TobiForged - XAUUSD Bot</title>
+<title>TobiForged</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;font-style:normal!important}
 body{background:#0B0D10;color:#fff;margin:0;padding:0;font-size:14px;line-height:1.5}
 .top{background:#111318;border-bottom:1px solid #1F232B;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;font-size:18px;letter-spacing:-0.3px}.logo b{color:#F5C518}
+.logo{font-weight:800;font-size:18px;letter-spacing:-0.3px;color:#fff}.logo b{color:#F5C518}
 .wrap{max-width:640px;margin:auto;padding:16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{background:#15181D;border:1px solid #22262E;border-radius:12px;padding:18px;margin-top:12px}
 h2{font-size:20px;font-weight:700;margin:0;letter-spacing:-0.3px}
 .big{font-size:26px;font-weight:800;letter-spacing:-0.5px}.gold{color:#F5C518}.green{color:#22C55E}.red{color:#EF4444}.muted{color:#9CA3AF;font-size:12px;font-weight:500}
-input,select{width:100%;padding:12px 14px;margin:6px 0;border-radius:8px;border:1px solid #2A2F37;background:#1C1F24;color:#fff;font-size:14px;outline:none}
+input,select{width:100%;padding:12px 14px;margin:6px 0 12px;border-radius:8px;border:1px solid #2A2F37;background:#1C1F24;color:#fff;font-size:14px;outline:none}
 button{width:100%;padding:13px;border-radius:8px;border:none;font-weight:600;font-size:14px;cursor:pointer}
 .btn-gold{background:#F5C518;color:#000}.btn-dark{background:#22262E;color:#fff;border:1px solid #2A2F37}
 .toggle{width:56px;height:28px;background:#2A2F37;border-radius:20px;position:relative;cursor:pointer}.toggle.on{background:#22C55E}.knob{width:24px;height:24px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:.2s}.toggle.on .knob{left:30px}
@@ -22,9 +22,9 @@ button{width:100%;padding:13px;border-radius:8px;border:none;font-weight:600;fon
 canvas{width:100%;height:170px;background:#0F1114;border-radius:10px}
 label{font-size:12px;font-weight:600;color:#9CA3AF}
 </style></head><body>
-<div class="top"><div class="logo">Tobi<b>Forged</b></div><div id="topUser" class="muted" style="font-size:11px;letter-spacing:0.5px">XAUUSD BOT</div></div>
+<div class="top"><div class="logo">Tobi<b>Forged</b></div><div></div></div>
 <div class="wrap">
-<div id="loginBox" class="card"><h2>Welcome back</h2><p class="muted" style="margin:6px 0 14px">Login to your TobiForged dashboard</p><label>Email</label><input id="email" placeholder="you@example.com"><label>Password</label><input id="pass" type="password" placeholder="••••••••"><button class="btn-gold" onclick="login()">Login</button><p id="msg" class="red"></p></div>
+<div id="loginBox" class="card"><h2>Welcome back</h2><div style="height:16px"></div><label>Email</label><input id="email" placeholder="you@example.com"><label>Password</label><input id="pass" type="password" placeholder="••••••••"><button class="btn-gold" onclick="login()">Login</button><p id="msg" class="red"></p></div>
 <div id="dash" class="hidden">
 <div class="flex"><div><h2>Good morning, Tobi</h2><p class="muted" id="userEmail" style="margin:4px 0"></p></div><button class="btn-dark" style="width:auto;padding:8px 16px" onclick="logout()">Logout</button></div>
 <div class="grid"><div class="card"><div class="muted">TOTAL BALANCE</div><div class="big">$<span id="bal">12,450.00</span></div><div class="green" style="font-size:13px;font-weight:600">+2.4% today</div></div><div class="card"><div class="muted">TODAY P&L</div><div class="big green">+$<span id="pnl">342.50</span></div><div class="muted">Win Rate 68%</div></div></div>
@@ -42,8 +42,6 @@ firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.fi
 let botOn=true;function toggleBot(){botOn=!botOn;botToggle.classList.toggle('on',botOn);botText.innerText=botOn?'Bot is ACTIVE - Scanning XAUUSD':'Bot is PAUSED'}
 function login(){auth.signInWithEmailAndPassword(email.value,pass.value).catch(e=>msg.innerText=e.message)}
 function logout(){auth.signOut()}
-auth.onAuthStateChanged(u=>{if(u){loginBox.classList.add('hidden');dash.classList.remove('hidden');userEmail.innerText=u.email;topUser.innerText=u.email.split('@')[0];loadTrades()}else{loginBox.classList.remove('hidden');dash.classList.add('hidden')}});
+auth.onAuthStateChanged(u=>{if(u){loginBox.classList.add('hidden');dash.classList.remove('hidden');userEmail.innerText=u.email;loadTrades()}else{loginBox.classList.remove('hidden');dash.classList.add('hidden')}});
 async function addTrade(){if(!entry.value){alert('Put entry price');return}await db.collection('trades').add({pair:pair.value,type:type.value,entry:entry.value,sl:sl.value,tp:tp.value,lot:lot.value||'0.10',createdAt:new Date(),user:auth.currentUser.email});alert('Trade Executed!');entry.value='';loadTrades()}
-async function loadTrades(){const s=await db.collection('trades').orderBy('createdAt','desc').limit(20).get();let h='';s.forEach(d=>{let t=d.data();let isBuy=t.type=='BUY';h+=`<div class="trade"><div><b style="font-size:13px">${t.pair}</b> <span class="pill ${isBuy?'pill-buy':'pill-sell'}">${t.type}</span><div class="muted">Entry ${t.entry} - Lot ${t.lot} - SL ${t.sl} - TP ${t.tp}</div></div><div style="text-align:right"><b class="green" style="font-size:13px">+$45.20</b><div class="muted">Open</div></div></div>`});trades.innerHTML=h||'No trades yet - execute one above!'}
-const c=document.getElementById('chart'),ctx=c.getContext('2d');c.width=600;c.height=170;ctx.strokeStyle='#F5C518';ctx.lineWidth=2.5;ctx.beginPath();let y=110;ctx.moveTo(0,y);for(let x=0;x<=600;x+=20){y+=Math.random()*18-9;ctx.lineTo(x,y)}ctx.stroke();
-</script></body></html>
+async function loadTrades(){const s=await db.collection('trades').orderBy('createdAt','desc').limit(20).get();let h='';s.forEach(d=>{let t=d.data();let isBuy=t.type=='BUY';h+=`<div class="trade"><div><b style="font-size:13px">${t.pair}</b> <span class="pill ${isBuy?'pill-buy':'pill-sell'}">${t.type}</span><div class="muted">Entry ${t.entry} - Lot ${t.lot} - SL ${t.sl} - TP ${t.tp}</div></div><div style="text-align:right"><b class="green" style="font-size:13px">+$45.20</b><div class="mut
