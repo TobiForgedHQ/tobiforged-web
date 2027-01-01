@@ -1,47 +1,83 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TobiForged</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;font-style:normal!important}
-body{background:#0B0D10;color:#fff;margin:0;padding:0;font-size:14px;line-height:1.5}
-.top{background:#111318;border-bottom:1px solid #1F232B;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;font-size:18px;letter-spacing:-0.3px;color:#fff}.logo b{color:#F5C518}
-.wrap{max-width:640px;margin:auto;padding:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#15181D;border:1px solid #22262E;border-radius:12px;padding:18px;margin-top:12px}
-h2{font-size:20px;font-weight:700;margin:0;letter-spacing:-0.3px}
-.big{font-size:26px;font-weight:800;letter-spacing:-0.5px}.gold{color:#F5C518}.green{color:#22C55E}.red{color:#EF4444}.muted{color:#9CA3AF;font-size:12px;font-weight:500}
-input,select{width:100%;padding:12px 14px;margin:6px 0 12px;border-radius:8px;border:1px solid #2A2F37;background:#1C1F24;color:#fff;font-size:14px;outline:none}
-button{width:100%;padding:13px;border-radius:8px;border:none;font-weight:600;font-size:14px;cursor:pointer}
-.btn-gold{background:#F5C518;color:#000}.btn-dark{background:#22262E;color:#fff;border:1px solid #2A2F37}
-.toggle{width:56px;height:28px;background:#2A2F37;border-radius:20px;position:relative;cursor:pointer}.toggle.on{background:#22C55E}.knob{width:24px;height:24px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:.2s}.toggle.on .knob{left:30px}
-.flex{display:flex;justify-content:space-between;align-items:center}
-.trade{display:flex;justify-content:space-between;background:#1C1F24;padding:12px;border-radius:10px;margin:8px 0;border-left:3px solid #F5C518}
-.hidden{display:none}.pill{padding:3px 8px;border-radius:12px;font-size:11px;font-weight:700}.pill-buy{background:#22C55E;color:#000}.pill-sell{background:#EF4444;color:#fff}
-canvas{width:100%;height:170px;background:#0F1114;border-radius:10px}
-label{font-size:12px;font-weight:600;color:#9CA3AF}
+*{box-sizing:border-box}body{background:#0A0A0A;color:#E5E5E5;font-family:'Inter',sans-serif;margin:0;font-size:14px}
+h1,h2,h3,.cond{font-family:'Oswald',sans-serif!important;letter-spacing:1px;text-transform:uppercase}
+.gold{color:#D4AF37}.muted{color:#9A9A9A;font-size:13px;line-height:1.6}
+/* LOGIN */
+.login-wrap{max-width:420px;margin:80px auto;padding:20px;text-align:center}
+.logo-big{font-family:'Oswald',sans-serif;font-size:38px;font-weight:700;color:#D4AF37;letter-spacing:3px;line-height:1}
+.logo-sub{font-size:10px;letter-spacing:2.5px;color:#9A9A9A;margin-top:8px;text-transform:uppercase}
+.login-card{background:#111;border:1px solid #222;padding:28px;text-align:left;margin-top:30px}
+.login-card h2{font-size:28px;margin:0;color:#fff}.login-card p{color:#9A9A9A;font-size:13px;margin:6px 0 20px}
+input,select{width:100%;padding:13px;margin:6px 0 14px;background:#0A0A0A;border:1px solid #2A2A2A;color:#fff;font-size:14px;outline:none}
+label{font-size:11px;letter-spacing:1px;color:#9A9A9A;text-transform:uppercase}
+button{width:100%;padding:14px;background:#D4AF37;color:#000;border:none;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:'Oswald',sans-serif}
+/* APP */
+.app{display:flex;min-height:100vh}.sidebar{width:260px;background:#000;border-right:1px solid #1F1F1F;padding:22px 16px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow:auto}
+.sidebar .logo{font-family:'Oswald',sans-serif;font-size:26px;font-weight:700;color:#D4AF37;letter-spacing:2px}
+.sidebar .sub{font-size:9px;letter-spacing:2px;color:#9A9A9A;text-transform:uppercase;margin:6px 0 18px;line-height:1.6}
+.nav{border-top:1px solid #1F1F1F;padding-top:14px}.nav a{display:flex;gap:12px;padding:11px 12px;color:#B5B5B5;text-decoration:none;font-size:14px;border-radius:6px;cursor:pointer}.nav a:hover{background:#111;color:#fff}.nav a.active{background:#1A1505;color:#D4AF37;border:1px solid #2A2305}
+.main{flex:1;padding:28px 36px;max-width:900px}
+.topbar{display:flex;justify-content:flex-end;margin-bottom:20px}.bell{border:1px solid #2A2A2A;padding:8px 10px;background:#111;cursor:pointer}
+.page{display:none}.page.active{display:block}
+.page h1{font-size:36px;margin:0;color:#fff}.page .desc{color:#9A9A9A;margin:8px 0 20px;padding-bottom:18px;border-bottom:1px solid #1F1F1F}
+.box{background:#121212;border:1px solid #2A2A2A;border-radius:10px;padding:28px;text-align:center;margin-top:20px}
+.box h3{color:#D4AF37;font-size:20px;margin:0}.btn-gold{display:inline-block;background:#8A6D1A;color:#D4AF37;padding:10px 18px;font-weight:700;letter-spacing:1px;font-family:'Oswald',sans-serif;font-size:13px;border-radius:6px;margin:16px 0;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.card{background:#121212;border:1px solid #222;padding:18px;border-radius:8px}.card .lbl{font-size:11px;letter-spacing:1px;color:#9A9A9A}.card .val{font-family:'Oswald',sans-serif;font-size:28px;color:#fff}.green{color:#22C55E}
+.trade{background:#1A1A1A;padding:12px;border-radius:8px;margin:8px 0;display:flex;justify-content:space-between;border-left:3px solid #D4AF37}
+.footer{margin-top:40px;padding-top:18px;border-top:1px solid #1F1F1F;text-align:center;color:#9A9A9A;font-size:12px}.footer a{color:#9A9A9A;margin:0 8px;text-decoration:none}
+.hidden{display:none!important}
+@media(max-width:768px){.sidebar{display:none}.main{padding:18px}.grid{grid-template-columns:1fr}.mobile-nav{display:flex!important}}
+.mobile-nav{display:none;gap:8px;overflow:auto;padding:10px 0}.mobile-nav span{background:#111;border:1px solid #222;padding:8px 12px;white-space:nowrap;font-size:12px;cursor:pointer}.mobile-nav span.active{color:#D4AF37;border-color:#D4AF37}
 </style></head><body>
-<div class="top"><div class="logo">Tobi<b>Forged</b></div><div></div></div>
-<div class="wrap">
-<div id="loginBox" class="card"><h2>Welcome back</h2><div style="height:16px"></div><label>Email</label><input id="email" placeholder="you@example.com"><label>Password</label><input id="pass" type="password" placeholder="••••••••"><button class="btn-gold" onclick="login()">Login</button><p id="msg" class="red"></p></div>
-<div id="dash" class="hidden">
-<div class="flex"><div><h2>Good morning, Tobi</h2><p class="muted" id="userEmail" style="margin:4px 0"></p></div><button class="btn-dark" style="width:auto;padding:8px 16px" onclick="logout()">Logout</button></div>
-<div class="grid"><div class="card"><div class="muted">TOTAL BALANCE</div><div class="big">$<span id="bal">12,450.00</span></div><div class="green" style="font-size:13px;font-weight:600">+2.4% today</div></div><div class="card"><div class="muted">TODAY P&L</div><div class="big green">+$<span id="pnl">342.50</span></div><div class="muted">Win Rate 68%</div></div></div>
-<div class="card"><div class="flex"><div><b style="font-size:14px">TOBIFORGED BOT</b><div class="muted" id="botText">Bot is ACTIVE - Scanning XAUUSD</div></div><div class="toggle on" id="botToggle" onclick="toggleBot()"><div class="knob"></div></div></div><div class="grid" style="margin-top:14px"><div><div class="muted">PAIR</div><b style="font-size:14px">XAUUSD / Gold</b></div><div><div class="muted">SIGNAL</div><b class="green" style="font-size:14px">BUY - Strong</b></div></div></div>
-<div class="card"><div class="flex"><b style="font-size:14px">XAUUSD - Live Chart</b><span class="green" style="font-size:12px;font-weight:600">LIVE $2,650.45</span></div><canvas id="chart" style="margin-top:12px"></canvas><div class="flex" style="margin-top:10px"><span class="muted">1H / 4H / 1D</span><span class="gold" style="font-size:12px;font-weight:600">Trend: Bullish</span></div></div>
-<div class="card"><h3 style="margin:0 0 10px;font-size:15px">New Trade</h3><select id="pair"><option>XAUUSD</option><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option></select><div class="grid"><select id="type"><option>BUY</option><option>SELL</option></select><input id="lot" placeholder="Lot e.g 0.10"></div><div class="grid"><input id="entry" placeholder="Entry 2650.5"><input id="sl" placeholder="SL"></div><input id="tp" placeholder="TP"><button class="btn-gold" onclick="addTrade()">Execute Trade</button></div>
-<div class="card"><div class="flex"><h3 style="margin:0;font-size:15px">Live Trades</h3><span class="muted" onclick="loadTrades()">Refresh</span></div><div id="trades">Loading...</div></div>
+<!-- LOGIN -->
+<div id="loginPage">
+<div class="login-wrap"><div class="logo-big">TOBIFORGED</div><div class="logo-sub">The Most Profitable<br>Classified Trading Bot</div>
+<div class="login-card"><h2>WELCOME BACK</h2><p>Login To Your Dashboard</p><label>Email</label><input id="email" placeholder="you@example.com"><label>Password</label><input id="pass" type="password" placeholder="••••••••"><button onclick="login()">LOGIN</button><p id="msg" style="color:#EF4444;font-size:13px"></p></div>
+<p class="muted" style="margin-top:16px">© TobiForged - The Most Profitable Classified Trading Bot Built by Tobified</p></div></div>
+<!-- APP -->
+<div id="appPage" class="app hidden">
+<div class="sidebar"><div class="logo">TOBIFORGED</div><div class="sub">The Most Profitable<br>Classified Trading Bot</div>
+<div class="nav" id="nav">
+<a data-p="dashboard" class="active">Dashboard</a><a data-p="charts">Live Charts</a><a data-p="positions">Open Positions</a><a data-p="weekly">Weekly Levels</a><a data-p="settings">Settings</a><a data-p="premiumset">Premium Settings</a><a data-p="backtest">Backtest</a><a data-p="journal">Journal</a><a data-p="mt5">Connect MT5</a><a data-p="tradingview">TradingView</a><a data-p="broker">Recommended Broker</a><a data-p="premium">Premium</a><a data-p="notif">Notifications</a><a data-p="admin">Admin Settings</a>
 </div></div>
-<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+<div class="main"><div class="topbar"><span class="bell">🔔</span><span onclick="logout()" style="margin-left:10px;cursor:pointer;font-size:12px;color:#9A9A9A">Logout</span></div>
+<div class="mobile-nav" id="mnav"><span data-p="dashboard" class="active">Dashboard</span><span data-p="charts">Live Charts</span><span data-p="positions">Open Positions</span><span data-p="broker">Recommended Broker</span><span data-p="settings">Settings</span></div>
+
+<div id="page-dashboard" class="page active"><h1>DASHBOARD</h1><div class="desc">Welcome back, Tobi - Your TobiForged Bot Overview</div>
+<div class="grid"><div class="card"><div class="lbl">TOTAL BALANCE</div><div class="val">$12,450.00</div><div class="green">+2.4% Today</div></div><div class="card"><div class="lbl">TODAY P&L</div><div class="val green">+$342.50</div><div class="muted">Win Rate 68%</div></div></div>
+<div class="card" style="margin-top:14px"><b>TOBIFORGED BOT - <span class="green">ACTIVE</span></b><p class="muted">Scanning XAUUSD • Signal: BUY - Strong • Pair: XAUUSD / Gold</p><button onclick="addTrade()" style="width:auto;padding:10px 18px">EXECUTE TRADE</button></div>
+<div class="card" style="margin-top:14px"><b>LIVE TRADES</b><div id="trades">Loading...</div></div></div>
+
+<div id="page-charts" class="page"><h1>LIVE CHARTS</h1><div class="desc">XAUUSD Live Chart - Gold</div><div class="box"><canvas id="chart" width="700" height="200" style="width:100%"></canvas><p class="muted">XAUUSD $2,650.45 • Trend: Bullish • Timeframe: 1H / 4H / 1D</p></div></div>
+<div id="page-positions" class="page"><h1>OPEN POSITIONS</h1><div class="desc">Your currently open trades</div><div id="trades2">Loading...</div></div>
+<div id="page-weekly" class="page"><h1>WEEKLY LEVELS</h1><div class="desc">Key levels for this week</div><div class="box"><h3>XAUUSD WEEKLY LEVELS</h3><p class="muted">Resistance: 2,680 • 2,710 • Support: 2,620 • 2,590</p></div></div>
+<div id="page-settings" class="page"><h1>SETTINGS</h1><div class="desc">Manage your account and bot settings</div><div class="card"><label>Risk Per Trade</label><select><option>2%</option><option>1%</option><option>3%</option></select><label>Max Trades</label><select><option>3</option><option>1</option><option>5</option></select><button>Save Settings</button></div></div>
+<div id="page-premiumset" class="page"><h1>PREMIUM SETTINGS</h1><div class="desc">Premium bot configuration</div><div class="box"><h3>PREMIUM SETTINGS</h3><p class="muted">Available for Premium members only.</p></div></div>
+<div id="page-backtest" class="page"><h1>BACKTEST</h1><div class="desc">Test strategy on historical data</div><div class="box"><h3>BACKTEST COMING SOON</h3><p class="muted">Backtest engine loading...</p></div></div>
+<div id="page-journal" class="page"><h1>JOURNAL</h1><div class="desc">Your trade journal</div><div id="trades3">Loading...</div></div>
+<div id="page-mt5" class="page"><h1>CONNECT MT5</h1><div class="desc">Connect your MT5 account</div><div class="card"><label>MT5 Login</label><input placeholder="MT5 Login ID"><label>MT5 Password</label><input placeholder="Password"><label>Server</label><input placeholder="Broker Server"><button>Connect MT5</button></div></div>
+<div id="page-tradingview" class="page"><h1>TRADINGVIEW</h1><div class="desc">TradingView integration</div><div class="box"><h3>TRADINGVIEW CHART</h3><p class="muted">Connect TradingView for advanced charting.</p></div></div>
+<div id="page-broker" class="page"><h1>RECOMMENDED BROKER</h1><div class="desc">TobiForged by Tobified - optional broker for lower spread and fast MT5 execution</div><div class="box"><h3>RECOMMENDED BROKER COMING SOON</h3><p class="muted">Tobified is testing the best broker for TobiForged (Low Spread Gold<br>+ Fast Execution for MT5). Check back soon.</p><div><span class="btn-gold">COMING SOON - DISABLED</span></div><p class="muted">TobiForged works with any MT5 broker. This recommended broker is optional. You<br>can connect any MT5 broker you already use.</p></div><p class="muted" style="margin-top:16px">Connect your own account from <span class="gold" style="cursor:pointer" onclick="showPage('mt5')">Connect MT5</span>.</p></div>
+<div id="page-premium" class="page"><h1>PREMIUM</h1><div class="desc">Unlock Premium features</div><div class="box"><h3>GO PREMIUM</h3><p class="muted">Advanced signals, premium settings and priority support.</p><div><span class="btn-gold">UPGRADE TO PREMIUM</span></div></div></div>
+<div id="page-notif" class="page"><h1>NOTIFICATIONS</h1><div class="desc">Your alerts and notifications</div><div class="box"><p class="muted">No new notifications</p></div></div>
+<div id="page-admin" class="page"><h1>ADMIN SETTINGS</h1><div class="desc">Admin only</div><div class="box"><p class="muted">Admin panel</p></div></div>
+
+<div class="footer">© TobiForged - The Most Profitable Classified Trading Bot Built by Tobified<br><br><a>Terms</a><a>Privacy</a><a>Refund</a><a>Risk Disclaimer</a></div>
+</div></div>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyACuHeYpnRJsli-Fz6c_XpIqo04NxkPxgM",authDomain:"tobiforged-3a608.firebaseapp.com",projectId:"tobiforged-3a608",storageBucket:"tobiforged-3a608.firebasestorage.app",messagingSenderId:"614208951940",appId:"1:614208951940:web:941be797069e30319614d1"};
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();
-let botOn=true;function toggleBot(){botOn=!botOn;botToggle.classList.toggle('on',botOn);botText.innerText=botOn?'Bot is ACTIVE - Scanning XAUUSD':'Bot is PAUSED'}
+function showPage(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active',a.dataset.p==p));window.scrollTo(0,0)}
+document.querySelectorAll('#nav a, #mnav span').forEach(e=>e.onclick=()=>showPage(e.dataset.p));
 function login(){auth.signInWithEmailAndPassword(email.value,pass.value).catch(e=>msg.innerText=e.message)}
 function logout(){auth.signOut()}
-auth.onAuthStateChanged(u=>{if(u){loginBox.classList.add('hidden');dash.classList.remove('hidden');userEmail.innerText=u.email;loadTrades()}else{loginBox.classList.remove('hidden');dash.classList.add('hidden')}});
-async function addTrade(){if(!entry.value){alert('Put entry price');return}await db.collection('trades').add({pair:pair.value,type:type.value,entry:entry.value,sl:sl.value,tp:tp.value,lot:lot.value||'0.10',createdAt:new Date(),user:auth.currentUser.email});alert('Trade Executed!');entry.value='';loadTrades()}
-async function loadTrades(){const s=await db.collection('trades').orderBy('createdAt','desc').limit(20).get();let h='';s.forEach(d=>{let t=d.data();let isBuy=t.type=='BUY';h+=`<div class="trade"><div><b style="font-size:13px">${t.pair}</b> <span class="pill ${isBuy?'pill-buy':'pill-sell'}">${t.type}</span><div class="muted">Entry ${t.entry} - Lot ${t.lot} - SL ${t.sl} - TP ${t.tp}</div></div><div style="text-align:right"><b class="green" style="font-size:13px">+$45.20</b><div class="mut
+auth.onAuthStateChanged(u=>{if(u){loginPage.classList.add('hidden');appPage.classList.remove('hidden');loadTrades();drawChart()}else{loginPage.classList.remove('hidden');appPage.classList.add('hidden')}});
+async function addTrade(){await db.collection('trades').add({pair:'XAUUSD',type:'BUY',entry:'2650.5',sl:'2630',tp:'2680',lot:'0.10',createdAt:new Date(),user:auth.currentUser.email});alert('Trade Executed!');loadTrades()}
+async function loadTrades(){const s=await db.collection('trades').orderBy('createdAt','desc').limit(20).get();let h='';s.forEach(d=>{let t=d.data();h+=`<div class="trade"><div><b>${t.pair} ${t.type}</b><div class="muted">Entry ${t.entry} - Lot ${t.lot}</div></div><b class="green">+$45.20</b></div>`});let html=h||'No trades yet';['trades','trades2','trades3'].forEach(id=>{let el=document.getElementById(id);if(el)el.innerHTML=html})}
+function drawChart(){const c=document.getElementById('chart');if(!c)return;const ctx=c.getContext('2d');ctx.strokeStyle='#D4AF37';ctx.lineWidth=2;ctx.beginPath();let y=100;ctx.moveTo(0,y);for(let x=0;x<=700;x+=20){y+=Math.random()*18-9;ctx.lineTo(x,y)}ctx.stroke()}
+</script></body></html>
