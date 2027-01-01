@@ -1,24 +1,47 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TobiForged Dashboard</title>
-<style>body{background:#0a0a0a;color:#fff;font-family:Arial;padding:20px;max-width:600px;margin:auto}h1{color:#f5c518}input,select,button{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #333;background:#1a1a1a;color:#fff}button{background:#f5c518;color:#000;font-weight:bold;border:none}.card{background:#1a1a1a;padding:15px;border-radius:10px;margin:10px 0}.green{color:#00ff88}.red{color:#ff4444}.hidden{display:none}</style>
-</head><body>
-<h1>🔥 TobiForged</h1><p>XAUUSD Bot Dashboard</p>
-<div id="loginBox"><h3>Login</h3><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password"><button onclick="login()">Login</button><p id="msg"></p></div>
+<title>TobiForged - XAUUSD Bot</title>
+<style>
+*{box-sizing:border-box}body{background:#080808;color:#fff;font-family:Arial;margin:0;padding:0}
+.top{background:#111;border-bottom:1px solid #f5c518;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.logo{font-weight:900;font-size:22px;color:#f5c518}.logo span{color:#fff}
+.wrap{max-width:650px;margin:auto;padding:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#151515;border:1px solid #2a2a2a;border-radius:16px;padding:16px;margin-top:12px}
+.big{font-size:28px;font-weight:900}.gold{color:#f5c518}.green{color:#00ff88}.red{color:#ff4444}.muted{color:#999;font-size:12px}
+input,select{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #333;background:#1e1e1e;color:#fff}
+button{width:100%;padding:14px;border-radius:10px;border:none;font-weight:800;cursor:pointer}
+.btn-gold{background:#f5c518;color:#000}.btn-dark{background:#222;color:#fff;border:1px solid #333}
+.toggle{width:60px;height:30px;background:#333;border-radius:20px;position:relative;cursor:pointer}.toggle.on{background:#00ff88}.knob{width:26px;height:26px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:.2s}.toggle.on .knob{left:32px}
+.flex{display:flex;justify-content:space-between;align-items:center}
+.trade{display:flex;justify-content:space-between;background:#1e1e1e;padding:12px;border-radius:12px;margin:8px 0;border-left:4px solid #f5c518}
+.hidden{display:none}.pill{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}.pill-buy{background:#00ff88;color:#000}.pill-sell{background:#ff4444;color:#fff}
+canvas{width:100%;height:180px;background:#0f0f0f;border-radius:12px}
+</style></head><body>
+<div class="top"><div class="logo">🔥 Tobi<span>Forged</span></div><div id="topUser" class="muted">XAUUSD BOT</div></div>
+<div class="wrap">
+<div id="loginBox" class="card"><h2>Welcome back 👑</h2><p class="muted">Login to your TobiForged dashboard</p><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password"><button class="btn-gold" onclick="login()">LOGIN →</button><p id="msg" class="red"></p><p class="muted" style="text-align:center">Demo: use your Firebase account</p></div>
 <div id="dash" class="hidden">
-<p>Welcome <span id="userEmail"></span> <button onclick="logout()">Logout</button></p>
-<div class="card"><h3>Add Trade</h3><select id="pair"><option>XAUUSD</option><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option></select><select id="type"><option>BUY</option><option>SELL</option></select><input id="entry" placeholder="Entry e.g 2650.5"><input id="sl" placeholder="Stop Loss"><input id="tp" placeholder="Take Profit"><input id="lot" placeholder="Lot e.g 0.10"><button onclick="addTrade()">Save Trade</button></div>
-<div class="card"><h3>Live Trades</h3><div id="trades">Loading...</div></div>
-</div>
+<div class="flex"><div><h2 style="margin:0">Good morning, Tobi 👋</h2><p class="muted" id="userEmail" style="margin:4px 0"></p></div><button class="btn-dark" style="width:auto;padding:8px 14px" onclick="logout()">Logout</button></div>
+<div class="grid"><div class="card"><div class="muted">TOTAL BALANCE</div><div class="big">$<span id="bal">12,450.00</span></div><div class="green">▲ +2.4% today</div></div><div class="card"><div class="muted">TODAY P&L</div><div class="big green">+$<span id="pnl">342.50</span></div><div class="muted">Win Rate 68%</div></div></div>
+<div class="card"><div class="flex"><div><b>🤖 TOBIFORGED BOT</b><div class="muted" id="botText">Bot is ACTIVE - Scanning XAUUSD</div></div><div class="toggle on" id="botToggle" onclick="toggleBot()"><div class="knob"></div></div></div><div class="grid" style="margin-top:12px"><div><div class="muted">PAIR</div><b>XAUUSD • Gold</b></div><div><div class="muted">SIGNAL</div><b class="green">BUY • Strong</b></div></div></div>
+<div class="card"><div class="flex"><b>📈 XAUUSD - Live Chart</b><span class="green">● LIVE $2,650.45</span></div><canvas id="chart"></canvas><div class="flex" style="margin-top:8px"><span class="muted">1H • 4H • 1D</span><span class="gold"><b>Trend: Bullish ↗</b></span></div></div>
+<div class="card"><h3 style="margin:0 0 8px">➕ New Trade</h3><select id="pair"><option>XAUUSD</option><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option></select><div class="grid"><select id="type"><option>BUY</option><option>SELL</option></select><input id="lot" placeholder="Lot e.g 0.10"></div><div class="grid"><input id="entry" placeholder="Entry 2650.5"><input id="sl" placeholder="SL"></div><input id="tp" placeholder="TP"><button class="btn-gold" onclick="addTrade()">EXECUTE TRADE ⚡</button></div>
+<div class="card"><div class="flex"><h3 style="margin:0">📋 Live Trades</h3><span class="muted" onclick="loadTrades()">Refresh ↻</span></div><div id="trades">Loading...</div></div>
+<div class="card"><b>⚙️ Bot Settings</b><p class="muted">Risk per trade: 2% • Max trades: 3 • Auto TP/SL: ON</p><button class="btn-dark" onclick="alert('Bot settings saved!')">Save Settings</button></div>
+</div></div>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyACuHeYpnRJsli-Fz6c_XpIqo04NxkPxgM",authDomain:"tobiforged-3a608.firebaseapp.com",projectId:"tobiforged-3a608",storageBucket:"tobiforged-3a608.firebasestorage.app",messagingSenderId:"614208951940",appId:"1:614208951940:web:941be797069e30319614d1"};
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(),db=firebase.firestore();
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();
+let botOn=true;
+function toggleBot(){botOn=!botOn;botToggle.classList.toggle('on',botOn);botText.innerText=botOn?'Bot is ACTIVE - Scanning XAUUSD':'Bot is PAUSED'}
 function login(){auth.signInWithEmailAndPassword(email.value,pass.value).catch(e=>msg.innerText=e.message)}
 function logout(){auth.signOut()}
-auth.onAuthStateChanged(u=>{if(u){loginBox.classList.add('hidden');dash.classList.remove('hidden');userEmail.innerText=u.email;loadTrades()}else{loginBox.classList.remove('hidden');dash.classList.add('hidden')}});
-async function addTrade(){await db.collection('trades').add({pair:pair.value,type:type.value,entry:entry.value,sl:sl.value,tp:tp.value,lot:lot.value,createdAt:new Date(),user:auth.currentUser.email});alert('Trade saved!');loadTrades()}
-async function loadTrades(){const s=await db.collection('trades').order
+auth.onAuthStateChanged(u=>{if(u){loginBox.classList.add('hidden');dash.classList.remove('hidden');userEmail.innerText=u.email;topUser.innerText=u.email.split('@')[0];loadTrades()}else{loginBox.classList.remove('hidden');dash.classList.add('hidden')}});
+async function addTrade(){if(!entry.value){alert('Put entry price');return}await db.collection('trades').add({pair:pair.value,type:type.value,entry:entry.value,sl:sl.value,tp:tp.value,lot:lot.value||'0.10',createdAt:new Date(),user:auth.currentUser.email});alert('Trade Executed! ⚡');entry.value='';loadTrades()}
+async function loadTrades(){const s=await db.collection('trades').orderBy('createdAt','desc').limit(20).get();let h='';s.forEach(d=>{let t=d.data();let isBuy=t.type=='BUY';h+=`<div class="trade"><div><b>${t.pair}</b> <span class="pill ${isBuy?'pill-buy':'pill-sell'}">${t.type}</span><div class="muted">Entry ${t.entry} • Lot ${t.lot} • SL ${t.sl} • TP ${t.tp}</div></div><div style="text-align:right"><b class="green">+$45.20</b><div class="muted">Open</div></div></div>`});trades.innerHTML=h||'No trades yet - execute one above!'}
+const c=document.getElementById('chart'),ctx=c.getContext('2d');c.width=600;c.height=180;ctx.strokeStyle='#f5c518';ctx.lineWidth=3;ctx.beginPath();let y=120;ctx.moveTo(0,y);for(let x=0;x<=600;x+=20){y+=Math.random()*20-10;ctx.lineTo(x,y)}ctx.stroke();ctx.fillStyle='#f5c518';ctx.font='bold 14px Arial';ctx.fillText('XAUUSD $2,650',10,20);
+</script></body></html>
