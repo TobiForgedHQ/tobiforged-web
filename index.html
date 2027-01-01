@@ -88,10 +88,10 @@ code{background:#1A1A1A;padding:4px 8px;color:#D4AF37;word-break:break-all;font-
 <div id="loginPage">
 <div class="top"><h1>TOBIFORGED</h1><p>THE MOST PROFITABLE<br>CLASSIFIED TRADING BOT</p></div>
 <div class="card"><h2>WELCOME BACK</h2><p class="sub">Login To Your Dashboard</p>
-<label>EMAIL</label><input id="email" type="email" placeholder="you@email.com" autocomplete="email"><div class="hint">Use any email to login - demo mode.</div>
-<label>PASSWORD</label><input id="pass" type="password" placeholder="••••••••" autocomplete="current-password"><div class="hint">Any password 4+ characters works.</div>
-<button type="button" class="btn btn-gold" id="loginBtn">LOGIN</button>
-<button type="button" class="btn btn-dark" id="signupBtn">CREATE ACCOUNT</button>
+<label>EMAIL</label><input id="email" type="email" placeholder="you@email.com">
+<label>PASSWORD</label><input id="pass" type="password" placeholder="••••••••">
+<button type="button" class="btn btn-gold" onclick="doLogin()">LOGIN</button>
+<button type="button" class="btn btn-dark" onclick="doSignup()">CREATE ACCOUNT</button>
 <div id="msg"></div></div>
 <footer>© TobiForged - Built by Tobified</footer></div>
 
@@ -129,7 +129,7 @@ code{background:#1A1A1A;padding:4px 8px;color:#D4AF37;word-break:break-all;font-
 
 <div id="pPremiumSet" class="page"><h2>Premium Settings</h2><p class="desc">Control your premium features. Choose your plan and auto-renew.</p><div class="box" style="margin-top:14px"><label>Plan</label><select><option>Free - $0</option><option>Early Bird - $25 / month</option><option>Monthly - $30 / month</option><option>Yearly - $300 / year</option></select><div class="hint">ALL PAYMENTS IN USD ONLY.</div><label>Auto-Renew</label><select><option>ON</option><option>OFF</option></select><div class="hint">Turn OFF if you don't want auto renewal.</div><button type="button" class="btn btn-gold">SAVE PREMIUM SETTINGS</button></div></div>
 
-<div id="pBacktest" class="page"><h2>Backtest</h2><p class="desc">Test strategy on past data. See how it would have performed.</p><div class="box" style="margin-top:14px"><label>Pair</label><select><option>XAUUSD</option><option>US100</option></select><div class="hint">Choose pair to test.</div><label>Period</label><select><option>Last 30 Days</option><option>Last 90 Days</option><option>Last 1 Year</option></select><div class="hint">Choose period to test.</div><button type="button" class="btn btn-gold">RUN BACKTEST</button><p style="font-size:12px;color:#888;margin-top:12px">Result: Win Rate - / Total Trades - / Net P&L - (demo)</p></div></div>
+<div id="pBacktest" class="page"><h2>Backtest</h2><p class="desc">Test strategy on past data. See how it would have performed.</p><div class="box" style="margin-top:14px"><label>Pair</label><select><option>XAUUSD</option><option>US100</option></select><div class="hint">Choose pair to test.</div><label>Period</label><select><option>Last 30 Days</option><option>Last 90 Days</option><option>Last 1 Year</option></select><div class="hint">Choose period to test.</div><button type="button" class="btn btn-gold">RUN BACKTEST</button><p style="font-size:12px;color:#888;margin-top:12px">Result: Win Rate - / Total Trades - / Net P&L -</p></div></div>
 
 <div id="pJournal" class="page"><h2>Journal</h2><p class="desc">Write your trades, learn from them. Review every week.</p><div class="box" style="margin-top:14px"><label>Pair</label><input placeholder="e.g. XAUUSD"><div class="hint">Which pair did you trade?</div><label>Note</label><textarea rows="4" placeholder="Why did you take this trade?"></textarea><div class="hint">Write entry, SL, TP and why you took it.</div><button type="button" class="btn btn-gold">SAVE ENTRY</button></div></div>
 
@@ -139,4 +139,4 @@ code{background:#1A1A1A;padding:4px 8px;color:#D4AF37;word-break:break-all;font-
 
 <div id="pBrokers" class="page"><h2>Recommended Broker</h2><p class="desc">TobiForged by Tobified - optional broker for lower spread and fast MT5 execution</p><div class="center-card"><h3>Recommended Broker Coming Soon</h3><p>Tobified is testing the best broker for TobiForged (Low Spread Gold + Fast Execution for MT5). Check back soon.</p><div class="disabled-btn">COMING SOON - DISABLED</div><p style="margin-top:14px">TobiForged works with any MT5 broker. This recommended broker is optional. You can connect any MT5 broker you already use.</p></div><div class="box" style="margin-top:14px"><small>Next Step</small><p style="margin-top:8px">Connect your own account from Connect MT5.</p></div></div>
 
-<div id="pPremium" class="page"><div class="prem-head"><h1>TOBIFORGED PREMIUM</h1>
+<div id="pPremium" class="page"><div class="prem-head"><h1>TOBIFORGED PREMIUM</h1><p>The Most Profitable Classified Trading Bot - Unlock Full Control<br>ALL PAYMENTS IN USD ONLY • $ • NO OTHER CURRENCY</p></div><div class="early-banner">EARLY BIRD: First 100 pay $25/month - 100 spots left out of 100</div><div class="prem-grid"><div class="prem-card"><h3>FREE</h3><div class="pr">$0 <span>USD / FOREVER</span></div><ul><li>Risk fixed $200</li><li>Buffer fixed Gold $2 / NASDAQ $10</li><li>SL/TP fixed Gold 10/20 - NASDAQ 50/100</li><li>Accounts: 1 Demo MT5 only</li><li>Max trades 3/session</li><li>Notifications: pop-up only</li></ul><button type="button" class="prem-btn">Current Plan</button></div><div class="prem-card"><span class="tag-small">First 100 Only</span><h3>EARLY BIRD</h3><div cla
